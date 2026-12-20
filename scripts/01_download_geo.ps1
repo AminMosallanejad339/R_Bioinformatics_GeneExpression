@@ -1,8 +1,8 @@
-$ErrorActionPreference = "Stop"
-
 param(
     [string]$GseId = "GSE103001"
 )
+
+$ErrorActionPreference = "Stop"
 
 if ($GseId -ne "GSE103001") {
     throw "This preparation workflow is dataset-specific and currently supports GSE103001 only."
