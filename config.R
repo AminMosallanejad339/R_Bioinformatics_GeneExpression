@@ -3,8 +3,8 @@
 #  Edit only this file to run the pipeline on your own data.
 # ======================================================================
 cfg <- list(
-  counts_file   = "data/counts.csv",
-  metadata_file = "data/metadata.csv",
+  counts_file   = "data/demo/counts.csv",
+  metadata_file = "data/demo/metadata.csv",
   sample_col    = "sample",
   group_col     = "group",
   control_level = "Control",
