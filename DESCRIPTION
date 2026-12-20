@@ -8,5 +8,6 @@ Description: Reproducible R pipeline for differential gene expression analysis
 License: MIT + file LICENSE
 URL: https://github.com/AminMosallanejad339/R_Bioinformatics_GeneExpression
 Encoding: UTF-8
-Depends: R (>= 4.3)
-Imports: ggplot2, dplyr, tidyr, shiny, htmltools, scales
+Depends: R (>= 4.6)
+Imports: ggplot2, dplyr, tidyr, shiny, htmltools, scales, ggrepel
+Suggests: DESeq2, edgeR, clusterProfiler, org.Hs.eg.db, GEOquery, SummarizedExperiment, Biobase
