@@ -1,8 +1,8 @@
-$ErrorActionPreference = "Stop"
-
 param(
     [string]$CommitMessage = "Update project files"
 )
+
+$ErrorActionPreference = "Stop"
 
 $inside = git rev-parse --is-inside-work-tree 2>$null
 if ($LASTEXITCODE -ne 0 -or $inside -ne "true") {
