@@ -1,2 +1,7 @@
-$R = "C:\Program Files\R\R-4.6.2\bin\Rscript.exe"
-& $R -e "shiny::runApp('.', launch.browser = TRUE)"
+$ErrorActionPreference = "Stop"
+
+$Rscript = (Get-Command Rscript -ErrorAction Stop).Source
+& $Rscript -e "shiny::runApp('.', launch.browser = TRUE)"
+if ($LASTEXITCODE -ne 0) {
+    throw "Shiny application exited with an error (Rscript exit code: $LASTEXITCODE)."
+}
