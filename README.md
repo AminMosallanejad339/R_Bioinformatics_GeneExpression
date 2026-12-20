@@ -76,34 +76,49 @@ The expression matrix preserves Ensembl gene identifiers. Ensembl identifiers ar
 
 ### Prerequisites
 
-- R ≥ 4.3 (tested with R 4.6.2)
-- Bioconductor packages:
-  - `DESeq2`
-  - `edgeR`
-  - `clusterProfiler`
-  - `org.Hs.eg.db`
-- CRAN packages:
-  - `ggplot2`
-  - `shiny`
-  - `scales`
-  - `ggrepel`
-  - `htmltools`
+- R 4.3 or later (the analysis was tested with R 4.6.2).
+- Internet access for downloading GEO data and installing packages.
+- Docker (optional) for the containerized Shiny dashboard.
+- Snakemake (optional) for workflow orchestration.
 
-Additional dependencies may be required depending on the selected workflow and installed package versions.
+### 1. Install R dependencies
 
-### Run the dataset-specific analysis
+From the repository root:
 
-```r
-source("scripts/run_GSE103001.R")
+```powershell
+Rscript scripts/install_packages.R
 ```
 
-The primary analysis outputs are written to:
+This installs the CRAN and Bioconductor packages required for GEO preparation, DESeq2/edgeR analysis, ranked GSEA, and the Shiny application.
+
+### 2. Download and prepare the actual GSE103001 data
+
+Run:
+
+```powershell
+Rscript scripts/prepare_GSE103001.R
+```
+
+The preparation script downloads the official supplementary raw-count archive for GSE103001 from NCBI GEO, extracts the 44 sample count files, retrieves the 44 sample annotations through GEOquery, and builds the paired count matrix and metadata.
+
+The prepared files are written to:
 
 ```text
-outputs/GSE103001_paired_edgeR_GSEA/
+data/GSE103001/raw/
+data/GSE103001/GSE103001_metadata_raw.csv
+data/GSE103001/processed/counts.csv
+data/GSE103001/processed/metadata.csv
 ```
 
-This directory contains analysis figures, result tables, reports, and session information.
+Raw and processed study data are excluded from Git by `.gitignore`; they are downloaded/generated locally.
+
+### 3. Run the dataset-specific analysis
+
+```powershell
+Rscript scripts/run_GSE103001.R
+```
+
+The primary analysis outputs are written to `outputs/GSE103001_paired_edgeR_GSEA/`. The run requires the prepared count and metadata files and stops if the required inputs are absent or if the 24-stage pipeline does not complete successfully.
 
 ### Launch the Shiny dashboard
 
@@ -113,10 +128,9 @@ From the repository root:
 shiny::runApp()
 ```
 
-The Shiny application uses the legacy 24-stage pipeline implemented in `R/pipeline.R`.
+The Shiny application uses the legacy 24-stage pipeline implemented in `R/pipeline.R` and the small demonstration dataset configured in `config.R`. It is separate from the GSE103001 dataset-specific analysis.
 
-**Note:** The standalone dataset-specific analysis (`scripts/run_GSE103001.R`) and the legacy Shiny pipeline (`R/pipeline.R`, `run_pipeline()`) are separate execution entry points. Their workflows should not be assumed to be identical without verifying their individual implementations.
-
+**Data provenance:** `data/counts.csv`, `data/metadata.csv`, and `data/demo/` are demonstration inputs for trying the dashboard; they are not the 44-sample GSE103001 study inputs. Do not use them to reproduce the reported GSE103001 results.
 ---
 
 ## Analysis Workflow
@@ -456,7 +470,7 @@ Important limitations include:
 └── README.md
 ```
 
-A `LICENSE` file should be present in the repository root if a license is selected and its terms have been verified.
+The repository includes a root-level MIT `LICENSE` file. Its terms apply to this project's software files, not automatically to third-party datasets, GEO records, package dependencies, or external resources.
 
 ---
 
@@ -532,7 +546,7 @@ GitHub: [AminMosallanejad339](https://github.com/AminMosallanejad339)
 
 ## License and Data Availability
 
-The repository's software license should be specified in a `LICENSE` file at the repository root. Do not assume that the software license applies to third-party datasets or external resources.
+The project software is distributed under the MIT License as stated in the root-level `LICENSE` file. Third-party datasets and external resources remain subject to their own terms; the project license does not relicense GEO data.
 
 The expression dataset is publicly available through NCBI GEO under accession [GSE103001](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE103001).
 
