@@ -130,7 +130,7 @@ shiny::runApp()
 
 The Shiny application uses the legacy 24-stage pipeline implemented in `R/pipeline.R` and the small demonstration dataset configured in `config.R`. It is separate from the GSE103001 dataset-specific analysis.
 
-**Data provenance:** `data/counts.csv`, `data/metadata.csv`, and `data/demo/` are demonstration inputs for trying the dashboard; they are not the 44-sample GSE103001 study inputs. Do not use them to reproduce the reported GSE103001 results.
+**Data provenance:** `data/demo/counts.csv` and `data/demo/metadata.csv` are demonstration inputs for trying the dashboard; they are not the 44-sample GSE103001 study inputs. Do not use them to reproduce the reported GSE103001 results.
 ---
 
 ## Analysis Workflow
