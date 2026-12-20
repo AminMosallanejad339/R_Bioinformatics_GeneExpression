@@ -1,0 +1,6 @@
+pkgs <- c("ggrepel")
+for (p in pkgs) if (!requireNamespace(p, quietly = TRUE)) install.packages(p, repos = "https://cloud.r-project.org")
+if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager", repos = "https://cloud.r-project.org")
+bioc <- c("clusterProfiler", "org.Hs.eg.db", "enrichplot")
+for (b in bioc) if (!requireNamespace(b, quietly = TRUE)) BiocManager::install(b, ask = FALSE, update = FALSE)
+cat("Dependencies ready.\n")

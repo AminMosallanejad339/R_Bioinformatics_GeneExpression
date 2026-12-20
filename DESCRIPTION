@@ -1,0 +1,13 @@
+﻿Package: bioinfoGeneExpr
+Title: 24-Stage Gene Expression Analysis Pipeline
+Version: 1.0.0
+Authors@R: person("Amin", "Mosallanejad", role = c("aut", "cre"),
+                  email = "you@example.com")
+Description: Reproducible R pipeline for differential gene expression analysis
+    with QC, normalization, statistics, visualization, automated reporting,
+    and a Shiny dashboard.
+License: MIT + file LICENSE
+URL: https://github.com/AminMosallanejad339/R_Bioinformatics_GeneExpression
+Encoding: UTF-8
+Depends: R (>= 4.3)
+Imports: ggplot2, dplyr, tidyr, shiny, htmltools, scales
