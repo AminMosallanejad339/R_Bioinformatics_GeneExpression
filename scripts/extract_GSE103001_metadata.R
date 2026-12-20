@@ -3,6 +3,8 @@ suppressPackageStartupMessages({
   library(SummarizedExperiment)
 })
 
+dir.create("data/GSE103001", recursive = TRUE, showWarnings = FALSE)
+
 cat("Downloading GSE103001 metadata...\n")
 
 gse <- getGEO(
