@@ -76,7 +76,7 @@ The expression matrix preserves Ensembl gene identifiers. Ensembl identifiers ar
 
 ### Prerequisites
 
-- R 4.3 or later (the analysis was tested with R 4.6.2).
+- R 4.6 or later (the analysis was tested with R 4.6.2).
 - Internet access for downloading GEO data and installing packages.
 - Docker (optional) for the containerized Shiny dashboard.
 - Snakemake (optional) for workflow orchestration.
