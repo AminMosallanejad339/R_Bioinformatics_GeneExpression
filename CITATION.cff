@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata in this file."
+title: "Paired RNA-seq Analysis Pipeline"
+type: software
+authors:
+  - family-names: Mosallanejad
+    given-names: Amin
+    email: mosallanejadamin1400@gmail.com
+license: MIT
+repository-code: "https://github.com/AminMosallanejad339/R_Bioinformatics_GeneExpression"
+keywords:
+  - RNA-seq
+  - differential expression
+  - DESeq2
+  - edgeR
+  - gene set enrichment analysis
+  - Shiny
+  - breast cancer
+  - GSE103001
+abstract: "An R-based paired RNA-seq workflow for tumor-versus-adjacent-normal analysis of GEO dataset GSE103001, including quality control, differential expression, functional enrichment, sensitivity analysis, reporting, and Shiny visualization."
