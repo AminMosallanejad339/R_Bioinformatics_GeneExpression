@@ -507,7 +507,9 @@ For reproducibility, use the same input data, configuration, package versions, a
 
 ## Citation
 
-If you use this pipeline in your work, please cite:
+If you use this pipeline in your work, please cite the software using the metadata in [CITATION.cff](CITATION.cff). The citation metadata identifies the software version and repository.
+
+Before a DOI is assigned through Zenodo, cite the GitHub repository:
 
 > Mosallanejad, A. (2026). *Paired RNA-seq Analysis Pipeline* (v1.0.0) [Computer software]. GitHub.  
 > https://github.com/AminMosallanejad339/R_Bioinformatics_GeneExpression
@@ -532,7 +534,7 @@ GitHub: [AminMosallanejad339](https://github.com/AminMosallanejad339)
 
 ## License and Data Availability
 
-The repository's software license should be specified in a `LICENSE` file at the repository root. Do not assume that the software license applies to third-party datasets or external resources.
+The software is distributed under the MIT License (see the `LICENSE` file in the repository root). This software license does not automatically apply to third-party datasets or external resources.
 
 The expression dataset is publicly available through NCBI GEO under accession [GSE103001](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE103001).
 
